@@ -18,11 +18,19 @@ def create_teacher(username,password,name):
 
 def teacher_login(username,password):
     res=supabase.table("teacher").select("*").eq("username",username).execute()
+    if not res.data:
+        return None
     teacher=res.data[0]
     if checkpass(password,teacher["password"]):
         return teacher
     return None
 
 def get_all_students():
-    response=supabase.table("teacher").select("*").execute()
+    response=supabase.table("students").select("*").execute()
     return response.data
+
+def create_student(new_name, face_embedding=None, voice_embedding=None):
+    data = {'name': new_name, 'face_embedding':face_embedding, "voice_embedding": voice_embedding}
+    response = supabase.table('students').insert(data).execute()
+    return response.data
+
