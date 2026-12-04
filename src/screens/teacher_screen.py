@@ -1,5 +1,6 @@
 import streamlit as st
 from src.components.dialog_create_subject import create_subject_dialog
+from src.components.dialog_share_subject import share_subject_dialog
 from src.ui.base_layout import style_background_dashboard, style_base_layout
 from src.components.header import header_dashboard
 from src.components.subject_card import subject_card
@@ -70,7 +71,8 @@ def  teacher_tab_manage_subject():
             for subject in subjects:
                 stats=[("👥","student",subject["total_students"]),("🕒","Classes",subject["total_students"])]
             def share_btn():
-                st.button(f"sharecode{subject["name"]}",key=f"{subject["subject_code"]}")        
+                if st.button(f"sharecode{subject["name"]}",key=f"{subject["subject_code"]}"):
+                    share_subject_dialog(subject["name"],subject["subject_code"])       
             st.space()
 
             subject_card(
@@ -79,7 +81,9 @@ def  teacher_tab_manage_subject():
             section = subject['section'],
             stats=stats,
             footer_callback=share_btn
+            
         )
+            # share_btn()
         else:
             st.info("NO SUBJECTS FOUND. CREATE ONE ABOVE")      
 def create_subject():
