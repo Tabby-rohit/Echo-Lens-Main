@@ -48,6 +48,21 @@ def get_teacher_subjects(teacher_id):
         unique_session=len(set( log['timestamp'] for log in attendence ))
         sub['total_class']=unique_session
     return subject
+def enroll_student(studentid,subjectid):
+    data={"subject_id":subjectid,"student_id":studentid}
+    res=supabase.table("subject_students").insert(data).execute()
+    return res
+def unenroll_student(studentid,subjectid):
+    res=supabase.table("subject_students").delete().eq("student_id",studentid).eq("subject_id",subjectid).execute()
+    return res
+
+def get_enrolled_subjects(studentid):
+    res= supabase.table("subject_students").select("*,subjects(*)").eq("student_id",studentid).execute()
+    return res.data
+
+def get_attendence_logs(studentid):
+    res= supabase.table("attendance_logs").select("*,subjects(*)").eq("student_id",studentid).execute()
+    return res.data
         
 
 
