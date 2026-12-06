@@ -85,7 +85,7 @@ def student_screen():
             header_dashboard()
     with c2:
             if st.button("Go back to home",shortcut="control+backspace"):
-                st.session_state['login-type']=None 
+                st.session_state['login_type']=None 
                 st.rerun()  
     
     st.header("Login Using FaceId",text_alignment="center") 
