@@ -5,6 +5,8 @@ from src.ui.base_layout import style_background_dashboard, style_base_layout
 from src.components.header import header_dashboard
 from src.components.subject_card import subject_card
 from src.components.attendence_result_dialog import attendence_result_dialog
+from src.components.voice_attendence_dialog import voice_attendence_dialog
+from src.database.db import get_attendance_for_teacher
 import numpy as np
 from src.pipelines.facepipline import pridict_attendence
 import pandas as pd
@@ -148,7 +150,8 @@ def  teacher_tab_take_attendence():
 
 
     with t3:
-        st.button("just another button",width="stretch")        
+        if st.button("Use voice attendence ",width="stretch"):
+            voice_attendence_dialog(selected_subject)        
 
 
 
@@ -188,7 +191,52 @@ def create_subject():
     st.header("create subject")
 
 def  teacher_tab_attendence_record():
-    st.header("Attendee Records")                                
+    st.header("Attendee Records")
+    teacher_id = st.session_state.teacher_data['teacher_id']
+
+    records = get_attendance_for_teacher(teacher_id)
+
+    if not records:
+        st.error("no records")
+        return
+    
+    data = []
+
+    for r in records:
+        ts = r.get('timestamp')
+
+        data.append({
+            "ts_group": ts.split(".")[0] if ts else None,
+            "Time": datetime.fromisoformat(ts).strftime("%Y-%m-%d %I:%M %p") if ts else "N'A",
+            "Subject": r['subjects']['name'],
+            "Subject Code":r['subjects']['subject_code'],
+            "is_present": bool(r.get('is_present', False))
+        })
+
+
+    df = pd.DataFrame(data)
+
+
+
+    summary = (
+        df.groupby(['ts_group', 'Time', 'Subject', 'Subject Code'])
+        .agg(
+            Present_Count = ('is_present', 'sum'),
+            Total_Count =('is_present', 'count')
+        ).reset_index()
+
+    )
+
+    summary['Attendance Stats'] = (
+        "✅ " + summary['Present_Count'].astype(str) + " /"
+        + summary['Total_Count'].astype(str) + ' Students'
+    )
+
+    display_df = ( summary.sort_values(by='ts_group' ,ascending=False)
+                  [['Time', 'Subject', 'Subject Code', 'Attendance Stats']]
+                  )
+    
+    st.dataframe(display_df, width='stretch', hide_index=True)                                
 
 def login_teacher(username,password):
     if not username or not password:
