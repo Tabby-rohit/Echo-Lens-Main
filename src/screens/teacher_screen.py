@@ -4,6 +4,14 @@ from src.components.dialog_share_subject import share_subject_dialog
 from src.ui.base_layout import style_background_dashboard, style_base_layout
 from src.components.header import header_dashboard
 from src.components.subject_card import subject_card
+from src.components.attendence_result_dialog import attendence_result_dialog
+import numpy as np
+from src.pipelines.facepipline import pridict_attendence
+import pandas as pd
+from PIL import Image
+from src.database.config import supabase
+from datetime import datetime
+from src.components.add_photos_dialog import add_photos_dialog
 from src.database.db import check_teacher_exist,create_teacher,teacher_login,get_teacher_subjects
 def teacher_screen():
     style_base_layout()
@@ -57,7 +65,97 @@ def teacher_dashboard():
         st.error("invalid input")    
 
 def  teacher_tab_take_attendence():
-    st.header("Take AI attendence")
+    teacher_id = st.session_state.teacher_data['teacher_id']
+    st.header('Take AI Attendance')
+
+
+    if 'attendance_images' not in st.session_state:
+        st.session_state.attendance_images = []
+
+    subjects = get_teacher_subjects(teacher_id)
+
+    if not subjects:
+        st.warning('You havent created any subjects yet! Please create one to begin!')
+        return
+    
+    subject_options = {f"{s['name']} - {s['subject_code']}": s['subject_id'] for s in subjects}
+
+    col1, col2 = st.columns([3,1], vertical_alignment='bottom')
+
+    with col1:
+        selected_subject_label = st.selectbox('Select Subject', options=list(subject_options.keys()))
+
+    with col2:
+        if st.button('Add Photos', type='primary', icon=':material/photo_prints:', width='stretch'):
+            add_photos_dialog()
+    st.divider()
+    selected_subject=subject_options[selected_subject_label]
+
+    if st.session_state.attendance_images :
+        gallary_cols=st.columns(4)
+        for idx,images in enumerate(st.session_state.attendance_images):
+            with gallary_cols[idx % 4]:
+                st.image(image= images,width="stretch",caption=f'photo{idx+1}')
+
+    t1,t2,t3=st.columns(3)
+    with t1:
+        if st.button("clear images",width="stretch",type="tertiary"):
+            st.session_state.attendance_images=[]
+            st.rerun()
+    with t2:
+        has_photos=bool(st.session_state.attendance_images)
+        if st.button("scan for attendence",width="stretch"):
+            with st.spinner("Deep searching classroom images"):
+                if  not has_photos:
+                    st.error("please upload images")
+                detected_faces={}
+                for idx,img in enumerate(st.session_state.attendance_images):
+                    img_np=np.array(img.convert("RGB"))
+                    deteccted,_,_=pridict_attendence(img_np)
+                    if deteccted:
+                        for sid in deteccted:
+                            student_id=int(sid)
+                            detected_faces.setdefault(student_id,[]).append(f"photo {idx+1}" )
+
+                            enrolled_res=supabase.table("subject_students").select("*,students(*)").eq("subject_id",selected_subject).execute()
+                            enrolled_students=enrolled_res.data
+                            if not enrolled_students:
+                                st.warning("No students enrolled in this course")
+                            else:
+                                results,attendence_logs=[],[]
+                                for node in enrolled_students:
+                                    student=node["students"]
+                                    current_timestamp = datetime.now().strftime("%d/%m/%Y, %H:%M:%S")
+                                    sources=detected_faces.get(int(student["student_id"]),[])
+                                    is_present=len(sources)>0
+                                    results.append({
+                                            "Name":student["name"],
+                                            "id":student["student_id"],
+                                            "source": ",".join(sources ) if is_present else "-",
+                                            "status":"present" if is_present else "absent" 
+                                            }
+                                            )
+                                    attendence_logs.append({
+                                        "timestamp":current_timestamp,
+                                        "subject_id":node["subject_id"],
+                                        "student_id":student["student_id"],
+                                        "is_present":is_present
+                                    })
+
+                                    attendence_result_dialog(pd.DataFrame(results),attendence_logs)
+                                    
+
+
+
+    with t3:
+        st.button("just another button",width="stretch")        
+
+
+
+
+
+
+
 def  teacher_tab_manage_subject():
     teacher_id= st.session_state.teacher_data["teacher_id"]
     col1,col2=st.columns(2)
@@ -66,13 +164,13 @@ def  teacher_tab_manage_subject():
     with col2:
         if st.button("create New subject", width="stretch"):
             create_subject_dialog(teacher_id)
-        subjects=get_teacher_subjects(teacher_id) 
-        if subjects:
-            for subject in subjects:
-                stats=[("👥","student",subject["total_students"]),("🕒","Classes",subject["total_students"])]
+    subjects=get_teacher_subjects(teacher_id) 
+    if subjects:
+        for subject in subjects:
+            stats=[("👥","student",subject["total_students"]),("🕒","Classes",subject["total_class"])]
             def share_btn():
-                if st.button(f"sharecode{subject["name"]}",key=f"{subject["subject_code"]}"):
-                    share_subject_dialog(subject["name"],subject["subject_code"])       
+                if st.button(f"share code for {subject["name"]}",key=f"{subject["subject_code"]}"):
+                        share_subject_dialog(subject["name"],subject["subject_code"])       
             st.space()
 
             subject_card(
@@ -81,11 +179,11 @@ def  teacher_tab_manage_subject():
             section = subject['section'],
             stats=stats,
             footer_callback=share_btn
-            
+                
         )
-            # share_btn()
-        else:
-            st.info("NO SUBJECTS FOUND. CREATE ONE ABOVE")      
+         # share_btn()
+    else:
+        st.info("NO SUBJECTS FOUND. CREATE ONE ABOVE")      
 def create_subject():
     st.header("create subject")
 
@@ -109,7 +207,7 @@ def teacher_screen_login():
         header_dashboard()
     with c2:
         if st.button("Go back to home",shortcut="control+backspace"):
-            st.session_state['login-type']=None 
+            st.session_state['login_type']=None 
             st.rerun()  
 
     st.header("Login Using Password",text_alignment="center") 
@@ -152,7 +250,7 @@ def teacher_screen_register():
             header_dashboard()
     with c2:
             if st.button("Go back to home",shortcut="control+backspace"):
-                st.session_state['login-type']=None   
+                st.session_state['login_type']=None   
     
     st.header("Register Your Teacher Profile")
     st.space()

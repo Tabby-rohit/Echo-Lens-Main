@@ -64,5 +64,7 @@ def get_attendence_logs(studentid):
     res= supabase.table("attendance_logs").select("*,subjects(*)").eq("student_id",studentid).execute()
     return res.data
         
-
+def create_attendence_logs(logs):
+    res=supabase.table("attendance_logs").insert(logs).execute()
+    return res
 
