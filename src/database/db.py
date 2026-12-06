@@ -43,7 +43,7 @@ def get_teacher_subjects(teacher_id):
     subject= response.data
 
     for sub in subject:
-        sub['total_students']=sub.get("subject_students",[{}])[0].get('count',0)if sub.get("subject_student") else 0
+        sub['total_students']=sub.get("subject_students",[{}])[0].get('count',0)if sub.get("subject_students") else 0
         attendence=sub.get('attendance_logs',[])
         unique_session=len(set( log['timestamp'] for log in attendence ))
         sub['total_class']=unique_session
