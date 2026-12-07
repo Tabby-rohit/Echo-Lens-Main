@@ -3,7 +3,7 @@ numpy
 pandas
 # face recognition
 scikit-learn
-
+dlib
 git+https://github.com/ageitgey/face_recognition_models
 setuptools<70.0.0 #this is used to use the packages from github
 
