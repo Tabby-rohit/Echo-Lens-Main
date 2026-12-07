@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="52%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="28" y1="28" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#A5F3FC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app badge -->
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#bgGrad)"/>
+  <rect x="9" y="9" width="110" height="110" rx="27" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- Outer echo arcs -->
+  <path d="M24 46C19.5 57 19.5 71 24 82" stroke="#A5F3FC" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.8"/>
+  <path d="M104 46C108.5 57 108.5 71 104 82" stroke="#A5F3FC" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.8"/>
+
+  <!-- Optical lens ring -->
+  <circle cx="64" cy="64" r="30" stroke="url(#ringGrad)" stroke-width="6.5"/>
+  <circle cx="64" cy="64" r="22" fill="#0F172A" fill-opacity="0.32"/>
+
+  <!-- Centered voice echo bars inside lens -->
+  <rect x="48.5" y="56" width="5.5" height="16" rx="2.75" fill="#FFFFFF"/>
+  <rect x="57" y="48" width="5.5" height="32" rx="2.75" fill="#67E8F9"/>
+  <rect x="65.5" y="52" width="5.5" height="24" rx="2.75" fill="#FFFFFF"/>
+  <rect x="74" y="58" width="5.5" height="12" rx="2.75" fill="#A5F3FC"/>
+
+  <!-- Subtle lens reflection dot -->
+  <circle cx="76" cy="48" r="2.8" fill="#FFFFFF" fill-opacity="0.85"/>
+</svg>
