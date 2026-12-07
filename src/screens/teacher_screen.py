@@ -107,44 +107,45 @@ def  teacher_tab_take_attendence():
     with t2:
         has_photos=bool(st.session_state.attendance_images)
         if st.button("scan for attendence",width="stretch"):
-            with st.spinner("Deep searching classroom images"):
-                if  not has_photos:
-                    st.error("please upload images")
-                detected_faces={}
-                for idx,img in enumerate(st.session_state.attendance_images):
-                    img_np=np.array(img.convert("RGB"))
-                    deteccted,_,_=pridict_attendence(img_np)
-                    if deteccted:
-                        for sid in deteccted:
-                            student_id=int(sid)
-                            detected_faces.setdefault(student_id,[]).append(f"photo {idx+1}" )
+            if not has_photos:
+                st.error("please upload images")
+            else:
+                with st.spinner("Deep searching classroom images"):
+                    detected_faces={}
+                    for idx,img in enumerate(st.session_state.attendance_images):
+                        img_np=np.array(img.convert("RGB"))
+                        deteccted,_,_=pridict_attendence(img_np)
+                        if deteccted:
+                            for sid in deteccted:
+                                student_id=int(sid)
+                                detected_faces.setdefault(student_id,[]).append(f"photo {idx+1}" )
 
-                            enrolled_res=supabase.table("subject_students").select("*,students(*)").eq("subject_id",selected_subject).execute()
-                            enrolled_students=enrolled_res.data
-                            if not enrolled_students:
-                                st.warning("No students enrolled in this course")
-                            else:
-                                results,attendence_logs=[],[]
-                                for node in enrolled_students:
-                                    student=node["students"]
-                                    current_timestamp = datetime.now().strftime("%d/%m/%Y, %H:%M:%S")
-                                    sources=detected_faces.get(int(student["student_id"]),[])
-                                    is_present=len(sources)>0
-                                    results.append({
-                                            "Name":student["name"],
-                                            "id":student["student_id"],
-                                            "source": ",".join(sources ) if is_present else "-",
-                                            "status":"present" if is_present else "absent" 
-                                            }
-                                            )
-                                    attendence_logs.append({
-                                        "timestamp":current_timestamp,
-                                        "subject_id":node["subject_id"],
-                                        "student_id":student["student_id"],
-                                        "is_present":is_present
-                                    })
+                    enrolled_res=supabase.table("subject_students").select("*,students(*)").eq("subject_id",selected_subject).execute()
+                    enrolled_students=enrolled_res.data
+                    if not enrolled_students:
+                        st.warning("No students enrolled in this course")
+                    else:
+                        results,attendence_logs=[],[]
+                        current_timestamp = datetime.now().strftime("%d/%m/%Y, %H:%M:%S")
+                        for node in enrolled_students:
+                            student=node["students"]
+                            sources=detected_faces.get(int(student["student_id"]),[])
+                            is_present=len(sources)>0
+                            results.append({
+                                    "Name":student["name"],
+                                    "id":student["student_id"],
+                                    "source": ",".join(sources ) if is_present else "-",
+                                    "status":"present" if is_present else "absent" 
+                                    }
+                                    )
+                            attendence_logs.append({
+                                "timestamp":current_timestamp,
+                                "subject_id":node["subject_id"],
+                                "student_id":student["student_id"],
+                                "is_present":is_present
+                            })
 
-                                    attendence_result_dialog(pd.DataFrame(results),attendence_logs)
+                        attendence_result_dialog(pd.DataFrame(results),attendence_logs)
                                     
 
 
