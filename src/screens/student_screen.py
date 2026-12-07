@@ -58,7 +58,7 @@ def student_dashboard():
         def unenroll_button():
                 if st.button("Unenroll from this course", type='tertiary', width='stretch', icon=':material/delete_forever:',key=i):
                     unenroll_student(student_id, sid)
-                    st.toast(f'Unenrolled from {sub['name']} successfully!')
+                    st.toast(f"Unenrolled from {sub['name']} successfully!")
                     st.rerun()
 
         with cols[i % 2]:
