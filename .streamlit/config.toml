@@ -1,0 +1,32 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#5865F2"
+backgroundColor = "#F7F8FF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14162E"
+font = "sans serif"
+
+[theme.light]
+primaryColor = "#5865F2"
+backgroundColor = "#F7F8FF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14162E"
+borderColor = "#14162E"
+dataframeHeaderBackgroundColor = "#EEF2FF"
+dataframeHeaderTextColor = "#14162E"
+codeBackgroundColor = "#EEF2FF"
+codeTextColor = "#4338CA"
+
+[theme.dark]
+primaryColor = "#5865F2"
+backgroundColor = "#F7F8FF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14162E"
+borderColor = "#14162E"
+dataframeHeaderBackgroundColor = "#EEF2FF"
+dataframeHeaderTextColor = "#14162E"
+codeBackgroundColor = "#EEF2FF"
+codeTextColor = "#4338CA"
