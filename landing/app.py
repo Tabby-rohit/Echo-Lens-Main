@@ -8,8 +8,8 @@ BASE_DIR = Path(__file__).resolve().parent
 
 app = Flask(
     __name__,
-    template_folder="templates",
-    static_folder="assets",
+    template_folder=str(BASE_DIR / "templates"),
+    static_folder=str(BASE_DIR / "assets"),
     static_url_path="/assets",
 )
 

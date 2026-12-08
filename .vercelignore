@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.streamlit/
+.agents/
+.kilo/
+screenshots/
+src/
+/app.py
+/requirements.txt
+landing/.taste-skill/
+landing/shots/
