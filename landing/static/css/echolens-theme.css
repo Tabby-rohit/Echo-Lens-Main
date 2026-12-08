@@ -1,0 +1,619 @@
+/* Echolens Streamlit Neo-Pop Light Theme Layer
+   Preserves system.css rhythm, grid, typography scale, and motion.css hover/press rules
+   while matching src/ui/base_layout.py, src/components/header.py, and src/components/subject_card.py. */
+
+:root {
+  --el-indigo: #4f46e5;
+  --el-blurple: #5865f2;
+  --el-indigo-deep: #4338ca;
+  --el-pink: #ec4899;
+  --el-pink-deep: #be185d;
+  --el-pink-bg: #fdf2f8;
+  --el-pink-border: #f9a8d4;
+  --el-cyan: #06b6d4;
+  --el-cyan-bright: #22d3ee;
+  --el-cyan-deep: #0e7490;
+  --el-cyan-bg: #ecfeff;
+  --el-cyan-border: #67e8f9;
+  --el-teal-bg: #f0fdfa;
+  --el-teal-deep: #0f766e;
+  --el-teal-border: #99f6e4;
+  --el-ink: #14162e;
+  --el-brand-font: "Climate Crisis", "Outfit", system-ui, sans-serif;
+}
+
+/* Dashboard radial washes matching style_background_dashboard() */
+body {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(199, 210, 254, 0.48) 0%, transparent 36%),
+    radial-gradient(circle at 92% 12%, rgba(251, 207, 232, 0.42) 0%, transparent 34%),
+    radial-gradient(circle at 85% 92%, rgba(165, 243, 252, 0.42) 0%, transparent 36%),
+    var(--p-bg);
+}
+
+/* Fixed opaque header with crisp 2px ink hairline */
+header.nav {
+  background: var(--p-surface);
+  border-bottom: 2px solid var(--el-ink);
+}
+
+.nav__logo,
+.footer .nav__logo {
+  gap: 10px;
+  font-family: var(--el-brand-font);
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  color: var(--el-ink);
+}
+
+.nav__logo-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid var(--el-ink);
+  box-shadow: 2px 2px 0 var(--el-ink);
+  flex: none;
+}
+
+/* Neo-Pop Buttons (matches base_layout.py without overriding motion.css transform/transition) */
+.btn {
+  border: 2px solid var(--el-ink);
+  box-shadow: 3px 3px 0 var(--el-ink);
+  font-weight: 600;
+}
+
+.btn--primary {
+  background: var(--el-blurple);
+  color: #ffffff;
+  border-color: var(--el-ink);
+}
+
+.btn--primary:hover {
+  background: var(--el-indigo-deep);
+  color: #ffffff;
+  border-color: var(--el-ink);
+}
+
+.btn--secondary,
+html[data-buttons="pill"] .btn--secondary {
+  background: var(--el-pink-deep);
+  color: #ffffff;
+  border-color: var(--el-ink);
+}
+
+.btn--secondary:hover,
+html[data-buttons="pill"] .btn--secondary:hover {
+  background: #9d174d;
+  color: #ffffff;
+  border-color: var(--el-ink);
+}
+
+.btn--tertiary {
+  background: #ffffff;
+  color: var(--el-ink);
+  border-color: var(--el-ink);
+}
+
+.btn--tertiary:hover {
+  background: #eef2ff;
+  color: var(--el-ink);
+  border-color: var(--el-ink);
+}
+
+/* Notice pill above hero H1 */
+.hero-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--el-cyan-bg);
+  color: var(--el-cyan-deep);
+  border: 1.5px solid var(--el-cyan-border);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero-notice .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--el-cyan);
+  flex: none;
+}
+
+/* Hero Split Visual: Echolens real portal screenshot inside neo-pop frame */
+.hero-visual.frame--split {
+  border: 2.5px solid var(--el-ink);
+  border-radius: var(--r-lg);
+  box-shadow: 7px 7px 0 var(--el-ink);
+  background: linear-gradient(135deg, #4361ee 0%, #5c5bf5 52%, #7d56f4 100%);
+}
+
+.hero-visual.frame--shot {
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero-visual.frame--shot::before {
+  content: none;
+}
+
+.hero-visual.frame--split > .stage {
+  height: 100%;
+}
+
+.shot-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 240ms var(--ease);
+}
+
+.shot-img--cover {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.shot-img--hero {
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+}
+
+@media (max-width: 1023px) {
+  .hero-split > .hero-visual.frame--shot {
+    flex: none;
+    aspect-ratio: 1200 / 988;
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .shot-img,
+  .menu-card:hover .shot-img,
+  .portal-card:hover .portal-shot .shot-img {
+    transform: scale(1.02);
+  }
+}
+
+/* Mega menu screenshot panel */
+.menu-card .panel--shot {
+  border: 2px solid var(--el-ink);
+  box-shadow: 3px 3px 0 var(--el-ink);
+  background: #f7f8ff;
+}
+
+/* App Frame (Section 2) — side-by-side Teacher Portal screenshots */
+.app.ui {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: var(--s-5);
+  background: var(--p-surface);
+  border: 2px solid var(--el-ink);
+  border-radius: var(--r-lg);
+  box-shadow: 6px 6px 0 var(--el-ink);
+  overflow: hidden;
+}
+
+.app > .app__pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app > .app__pane + .app__pane {
+  border-left: 2px solid var(--el-ink);
+}
+
+.app__pane--shot {
+  display: flex;
+  flex-direction: column;
+  background: #f7f8ff;
+}
+
+.shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #ffffff;
+  border-bottom: 2px solid var(--el-ink);
+  flex: none;
+}
+
+.shot-bar__dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.shot-bar__dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 1px solid var(--el-ink);
+}
+
+.shot-bar__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--el-ink);
+}
+
+.shot-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(199, 210, 254, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 88% 86%, rgba(251, 207, 232, 0.3) 0%, transparent 45%),
+    #f7f8ff;
+}
+
+.shot-stage .shot-img {
+  border-radius: 10px;
+  box-shadow: 0 2px 14px rgba(20, 22, 46, 0.08);
+}
+
+@media (max-width: 1023px) {
+  .app.ui {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .app > .app__pane + .app__pane {
+    border-left: 0;
+    border-top: 2px solid var(--el-ink);
+  }
+  .shot-stage {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 639px) {
+  .app.ui {
+    grid-template-rows: auto auto;
+  }
+  .shot-stage {
+    min-height: 190px;
+    padding: 8px;
+  }
+}
+
+/* Restore system.css section rhythm against backgrounds.css overrides on bg-band / bg-dots */
+main > section.section:is(.bg-band, .bg-dots) {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--h, 1) * 100svh);
+  min-height: 0;
+  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+}
+@media (max-width: 1023px) {
+  main > section.section:is(.bg-band, .bg-dots) {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+}
+@media (max-width: 639px) {
+  main > section.section:is(.bg-band, .bg-dots) {
+    display: grid;
+    min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
+  }
+}
+
+/* Neo-Pop Feature Cards (#workflow) */
+#workflow .card {
+  border: 2px solid var(--el-ink);
+  box-shadow: 5px 5px 0 var(--el-ink);
+  background: #ffffff;
+}
+
+#workflow .panel {
+  --p-h: 290px;
+  border-top: 2px solid var(--el-ink);
+  background: #f7f8ff;
+}
+
+.panel--shot::before {
+  display: none;
+}
+
+#workflow .panel--modal {
+  position: relative;
+  background: linear-gradient(180deg, #ccd7fb 0%, #dee6ff 100%);
+  padding: 0;
+  min-height: var(--p-h);
+}
+
+#workflow .panel--shot .shot-img {
+  position: absolute;
+  inset: 14px;
+  z-index: 1;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #workflow .panel {
+    --p-h: 248px;
+  }
+}
+
+@media (max-width: 639px) {
+  #workflow .panel {
+    --p-h: 210px;
+  }
+}
+
+/* Tablet rhythm adjustments for stacked 2-screen sections */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #workflow {
+    --h: 2;
+  }
+  #workflow .panel {
+    --p-h: 240px;
+  }
+  #architecture {
+    --h: 2;
+  }
+}
+
+/* Statement + Dual Portal Cards (#statement) matching home_page.py & subject_card.py */
+#statement .mo-lt {
+  max-width: none;
+  margin-bottom: var(--s-5);
+}
+
+#statement .mo-lt__type {
+  font-size: clamp(42px, 5.8vw, 84px);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+
+#statement .statement-lead {
+  margin-top: var(--s-4);
+  font-size: var(--t-lead);
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.portal-grid {
+  margin-top: var(--s-5);
+}
+
+.portal-card {
+  background: #ffffff;
+  border: 2px solid var(--el-ink);
+  border-radius: var(--r-lg);
+  box-shadow: 5px 5px 0 var(--el-ink);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.portal-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.portal-shot {
+  border: 2px solid var(--el-ink);
+  border-radius: 14px;
+  background: #f1f4ff;
+  overflow: hidden;
+  height: 244px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portal-shot .shot-img {
+  border-radius: 10px;
+  box-shadow: 0 2px 14px rgba(20, 22, 46, 0.08);
+}
+
+@media (max-width: 1023px) {
+  .portal-shot {
+    height: 210px;
+  }
+}
+
+.portal-card--student {
+  border-left: 8px solid var(--el-blurple);
+}
+
+.portal-card--teacher {
+  border-left: 8px solid var(--el-pink);
+}
+
+.portal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.portal-badge--cyan {
+  background: var(--el-cyan-bg);
+  color: var(--el-cyan-deep);
+  border: 1.5px solid var(--el-cyan-border);
+}
+
+.portal-badge--pink {
+  background: var(--el-pink-bg);
+  color: var(--el-pink-deep);
+  border: 1.5px solid var(--el-pink-border);
+}
+
+.portal-card h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--el-ink);
+}
+
+.portal-card p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--el-ink);
+}
+
+.portal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.portal-chip {
+  background: var(--el-teal-bg);
+  color: var(--el-teal-deep);
+  border: 1.5px solid var(--el-teal-border);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.portal-chip--code {
+  background: #eef2ff;
+  color: var(--el-indigo-deep);
+  border-color: #c7d2fe;
+  font-family: var(--font-mono);
+}
+
+/* Architecture section stack row */
+.stack-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--s-5);
+}
+
+.stack-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 2px solid var(--el-ink);
+  border-radius: 12px;
+  box-shadow: 2px 2px 0 var(--el-ink);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--el-ink);
+}
+
+.stack-item img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.arch-panel {
+  border: 2px solid var(--el-ink);
+  border-radius: var(--r-lg);
+  box-shadow: 6px 6px 0 var(--el-ink);
+  background: #ffffff;
+  min-height: 520px;
+}
+
+@media (max-width: 1023px) {
+  .arch-panel {
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 639px) {
+  .arch-panel {
+    min-height: 320px;
+  }
+}
+
+/* Form box matching base_layout.py inputs and borders */
+.access-box {
+  background: #ffffff;
+  border: 2px solid var(--el-ink);
+  border-radius: var(--r-lg);
+  box-shadow: 6px 6px 0 var(--el-ink);
+  padding: 40px;
+}
+
+.access-box .form {
+  gap: 20px;
+}
+
+@media (max-width: 639px) {
+  .access-box {
+    padding: 20px;
+  }
+}
+
+.access-box .field input,
+.access-box .field select {
+  height: 48px;
+  border: 2px solid var(--el-ink);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--el-ink);
+  box-shadow: 2px 2px 0 rgba(20, 22, 46, 0.14);
+}
+
+.access-box .field label {
+  font-weight: 600;
+  color: var(--el-ink);
+}
+
+.form__status[data-sent] {
+  color: var(--el-teal-deep);
+  font-weight: 600;
+}
+
+/* Footer closing wordmark in Echolens Climate Crisis (sized to stay inside .wrap) */
+.closing__cta,
+.closing__links {
+  min-width: 0;
+}
+
+.close__word {
+  font-family: var(--el-brand-font);
+  font-size: clamp(40px, 9.2vw, 132px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: var(--el-ink);
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  .close__word {
+    font-size: clamp(32px, 11vw, 48px);
+  }
+}
+
+/* Keep UI panel fragments legible and high contrast */
+.ui-panel,
+.ui-notify,
+.ui-files {
+  --u-accent: #5865f2;
+  --u-accent-ink: #ffffff;
+}
